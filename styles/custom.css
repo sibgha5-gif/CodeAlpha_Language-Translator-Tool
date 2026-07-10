@@ -1,0 +1,183 @@
+/* ==========================================================================
+   custom.css
+   Dark, "SaaS product" theme for the Language Translator app.
+   Loaded once from app.py via st.markdown(..., unsafe_allow_html=True)
+   ========================================================================== */
+
+:root {
+    --bg-primary: #0b1120;
+    --bg-secondary: #111827;
+    --card-bg: #161f32;
+    --card-border: #26314a;
+    --accent-start: #6366f1;
+    --accent-end: #06b6d4;
+    --text-primary: #e5e7eb;
+    --text-muted: #94a3b8;
+    --success: #22c55e;
+    --error: #f87171;
+}
+
+/* App background */
+.stApp {
+    background: radial-gradient(circle at top left, #131b2e 0%, #0b1120 55%, #090e1a 100%);
+    color: var(--text-primary);
+}
+
+/* Hide default Streamlit chrome for a cleaner "product" feel */
+#MainMenu, header[data-testid="stHeader"] {
+    background: transparent;
+}
+footer {visibility: hidden;}
+
+/* ---------- Hero header ---------- */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 28px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, rgba(99,102,241,0.18), rgba(6,182,212,0.12));
+    border: 1px solid var(--card-border);
+    margin-bottom: 22px;
+}
+.app-header h1 {
+    font-size: 1.7rem;
+    margin: 0;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+.app-header p {
+    margin: 2px 0 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+.app-logo {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+/* ---------- Cards ---------- */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+}
+.card-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ---------- Character counter ---------- */
+.char-counter {
+    text-align: right;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: -6px;
+}
+.char-counter.warn { color: var(--error); }
+
+/* ---------- Buttons ---------- */
+div.stButton > button, div.stDownloadButton > button {
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: all 0.15s ease-in-out;
+    padding: 0.5rem 1rem;
+}
+div.stButton > button:hover, div.stDownloadButton > button:hover {
+    border-color: var(--accent-end);
+    color: var(--accent-end);
+    transform: translateY(-1px);
+}
+
+/* Primary translate button gets the gradient treatment */
+div.stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    border: none;
+    color: white;
+}
+div.stButton > button[kind="primary"]:hover {
+    filter: brightness(1.08);
+    color: white;
+}
+
+/* ---------- Text areas ---------- */
+textarea {
+    background-color: var(--bg-secondary) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--card-border) !important;
+}
+
+/* Force disabled translation box text to stay white */
+textarea:disabled {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* Streamlit-specific selector */
+div[data-testid="stTextArea"] textarea:disabled {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* ---------- Select boxes ---------- */
+div[data-baseweb="select"] > div {
+    background-color: var(--bg-secondary) !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--card-border) !important;
+}
+
+/* ---------- Badges / pills ---------- */
+.pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+    border: 1px solid rgba(99,102,241,0.35);
+}
+.pill.success { background: rgba(34,197,94,0.12); color: #6ee7a3; border-color: rgba(34,197,94,0.35); }
+
+/* ---------- History cards ---------- */
+.history-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+.history-item .meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+/* ---------- Swap button column centering ---------- */
+.swap-col {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+    padding-bottom: 6px;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 768px) {
+    .app-header { flex-direction: column; align-items: flex-start; text-align: left; }
+}

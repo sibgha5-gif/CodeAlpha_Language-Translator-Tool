@@ -1,0 +1,7 @@
+streamlit>=1.38.0
+deep-translator>=1.11.4
+gTTS>=2.5.1
+langdetect>=1.0.9
+streamlit-option-menu>=0.3.13
+streamlit-extras>=0.4.7
+python-dotenv>=1.0.1
